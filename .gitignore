@@ -184,7 +184,7 @@ cython_debug/
 
 # 原始文件，防止误上传
 *.pdf
-*.xlsx
+output/*.xlsx
 *.xls
 
 # Jupyter 和 Python 缓存
