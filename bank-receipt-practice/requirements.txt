@@ -1,0 +1,5 @@
+PyMuPDF
+numpy
+Pillow
+openpyxl
+baidu-aip
