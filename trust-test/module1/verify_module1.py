@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import platform
 import sys
@@ -22,9 +23,13 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 OUT_DIR = BASE_DIR / "输出结果"
 BASELINE_DIR = BASE_DIR / "repo_script_run" / "输出结果"
+FIXED_DIR = BASE_DIR / "repo_fixed_run" / "输出结果"
 
 ENHANCED_FILE = OUT_DIR / "对账结果_增强版_带差异标记.xlsx"
 BASELINE_FILE = BASELINE_DIR / "对账结果_带差异标记.xlsx"
+FIXED_FILE = FIXED_DIR / "对账结果_原始表.xlsx"
+FIXED_MARKED = FIXED_DIR / "对账结果_带差异标记.xlsx"
+FIXED_CHECK = FIXED_DIR / "对账检查_重复与拆分合并.xlsx"
 
 checks: list[dict] = []
 
@@ -241,33 +246,105 @@ def main() -> int:
     b_red, b_false, b_missed, _ = red_rows(BASELINE_FILE, 3)
     nan_matched = int(base_detail[base_detail["对账标记"] == "√匹配成功"]["发生额"].isna().sum())
 
-    add("3.1", "原脚本可运行并生成输出", "生成xlsx", f"{len(base_detail)}行",
+    add("3.1", "修复前基线可运行并生成输出", "生成xlsx", f"{len(base_detail)}行",
         BASELINE_FILE.exists())
-    add("3.2", "原脚本明细行数（对照预期34）", exp_rows, len(base_detail),
+    add("3.2", "修复前基线明细行数（对照预期34）", exp_rows, len(base_detail),
         len(base_detail) == exp_rows, "多出29行，属空值交叉匹配")
-    add("3.3", "原脚本匹配笔数（对照预期12）", exp_match, b_match,
+    add("3.3", "修复前基线匹配笔数（对照预期12）", exp_match, b_match,
         b_match == exp_match, "虚增19笔，均为发生额为NaN的假匹配")
-    add("3.4", "原脚本银行单边（对照预期11）", exp_left, b_left,
+    add("3.4", "修复前基线银行单边（对照预期11）", exp_left, b_left,
         b_left == exp_left, "虚增5笔")
-    add("3.5", "原脚本账套单边（对照预期11）", exp_right, b_right,
+    add("3.5", "修复前基线账套单边（对照预期11）", exp_right, b_right,
         b_right == exp_right, "虚增5笔")
-    add("3.6", "原脚本标红行数（对照预期22）", exp_left + exp_right, b_red,
+    add("3.6", "修复前基线标红行数（对照预期22）", exp_left + exp_right, b_red,
         b_red == exp_left + exp_right, "标红规则本身正确，但基数被空值行放大")
-    add("3.7", "原脚本空值假匹配笔数", 0, nan_matched, nan_matched == 0,
+    add("3.7", "修复前基线空值假匹配笔数", 0, nan_matched, nan_matched == 0,
         "NaN=NaN 被 merge 命中，属缺陷")
-    add("3.8", "原脚本差异行标红完整性", "无漏标/误标",
+    add("3.8", "修复前基线差异行标红完整性", "无漏标/误标",
         f"误标{len(b_false)}行、漏标{len(b_missed)}行",
         not b_false and not b_missed)
-    add("3.9", "原脚本可追溯性", "保留流水号/凭证号", f"输出列{list(base_detail.columns)}",
+    add("3.9", "修复前基线可追溯性", "保留流水号/凭证号", f"输出列{list(base_detail.columns)}",
         "流水号" in base_detail.columns and "凭证号" in base_detail.columns,
-        "原脚本仅输出日期、发生额、状态")
+        "修复前仅输出日期、发生额、状态")
+
+    # ---------- 修复后回归 ----------
+    if not FIXED_FILE.exists() or not FIXED_CHECK.exists():
+        add("4.0", "修复后输出文件存在", "明细与检查工作簿", "缺失", False)
+        return finish()
+
+    repo_script = BASE_DIR.parent.parent / "bank-flow-reconciliation" / "银行流水与企业日记账自动对账（差异标记）.py"
+    fixed_script = BASE_DIR / "repo_fixed_run" / "银行流水与企业日记账自动对账（差异标记）.py"
+    def file_hash(path: Path) -> str:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    add("4.0", "回归使用仓库修复版脚本", "SHA256一致",
+        "一致" if file_hash(repo_script) == file_hash(fixed_script) else "不一致",
+        file_hash(repo_script) == file_hash(fixed_script))
+
+    fixed_detail = pd.read_excel(FIXED_FILE)
+    f_match = int((fixed_detail["对账标记"] == "√匹配成功").sum())
+    f_left = int((fixed_detail["对账标记"] == "×银行流水存在，账面无记录").sum())
+    f_right = int((fixed_detail["对账标记"] == "×账面存在，银行流水无记录").sum())
+    f_red, f_false, f_missed, _ = red_rows(FIXED_MARKED, 9)
+    f_fake = int(fixed_detail[fixed_detail["对账标记"] == "√匹配成功"]["发生额"].isna().sum())
+
+    add("4.1", "修复后明细行数", exp_rows, len(fixed_detail), len(fixed_detail) == exp_rows)
+    add("4.2", "修复后匹配笔数", exp_match, f_match, f_match == exp_match)
+    add("4.3", "修复后银行单边笔数", exp_left, f_left, f_left == exp_left)
+    add("4.4", "修复后账套单边笔数", exp_right, f_right, f_right == exp_right)
+    add("4.5", "修复后差异笔数", exp_left + exp_right, f_left + f_right,
+        f_left + f_right == exp_left + exp_right)
+    add("4.6", "修复后假匹配数", 0, f_fake, f_fake == 0, "发生额为空的行不得参与匹配")
+    add("4.7", "修复后整行标红数", exp_left + exp_right, f_red,
+        f_red == exp_left + exp_right and not f_false and not f_missed,
+        f"误标{len(f_false)}行、漏标{len(f_missed)}行")
+    add("4.8", "修复后流水号/凭证号可追溯", "22/22",
+        f"{len(set(fixed_detail['银行流水号'].dropna()))}/{len(set(fixed_detail['凭证号'].dropna()))}",
+        set(fixed_detail["银行流水号"].dropna()) == bank_ids_input
+        and set(fixed_detail["凭证号"].dropna()) == book_ids_input)
+    add("4.9", "修复后匹配金额合计", f"{exp_match_amt:,.2f}",
+        f"{fixed_detail.loc[fixed_detail['对账标记'] == '√匹配成功', '发生额'].sum():,.2f}",
+        eq_money(exp_match_amt, fixed_detail.loc[fixed_detail['对账标记'] == '√匹配成功', '发生额'].sum()))
+    add("4.10", "修复后差异金额合计", f"{exp_left_amt + exp_right_amt:,.2f}",
+        f"{fixed_detail.loc[fixed_detail['对账标记'] != '√匹配成功', '发生额'].sum():,.2f}",
+        eq_money(exp_left_amt + exp_right_amt,
+                 fixed_detail.loc[fixed_detail["对账标记"] != "√匹配成功", "发生额"].sum()))
+
+    fixed_dup = pd.read_excel(FIXED_CHECK, sheet_name="重复记录")
+    fixed_manual = pd.read_excel(FIXED_CHECK, sheet_name="拆分合并")
+    fixed_summary = pd.read_excel(FIXED_CHECK, sheet_name="汇总")
+    fixed_summary_map = dict(zip(fixed_summary["项目"], fixed_summary["数值"]))
+    add("4.11", "修复后重复记录组数", 2, len(fixed_dup), len(fixed_dup) == 2)
+    add("4.12", "修复后拆分/合并候选组数", 2, len(fixed_manual), len(fixed_manual) == 2)
+    split_ok = any(
+        row["银行流水号"] == "B2026-020"
+        and set(str(row["凭证号"]).split(";")) == {"记-2026-020", "记-2026-021"}
+        for _, row in fixed_manual.iterrows()
+    )
+    merge_ok = any(
+        set(str(row["银行流水号"]).split(";")) == {"B2026-021", "B2026-022"}
+        and row["凭证号"] == "记-2026-022"
+        for _, row in fixed_manual.iterrows()
+    )
+    add("4.13", "修复后拆分/合并配对准确性", "拆分组与合并组各1组",
+        f"拆分={split_ok}，合并={merge_ok}", split_ok and merge_ok)
+    add("4.14", "修复后汇总页披露", "假匹配0、重复2组、拆分合并2组",
+        f"假匹配{fixed_summary_map.get('假匹配数（发生额为空）')}、"
+        f"重复{fixed_summary_map.get('重复记录组数')}、"
+        f"拆分合并{fixed_summary_map.get('拆分/合并候选组数')}",
+        int(fixed_summary_map.get("假匹配数（发生额为空）", -1)) == 0
+        and int(fixed_summary_map.get("重复记录组数", -1)) == 2
+        and int(fixed_summary_map.get("拆分/合并候选组数", -1)) == 2)
+    add("4.15", "修复后检查工作簿结构", "汇总/重复记录/拆分合并",
+        "/".join(pd.ExcelFile(FIXED_CHECK).sheet_names),
+        pd.ExcelFile(FIXED_CHECK).sheet_names == ["汇总", "重复记录", "拆分合并"])
 
     return finish()
 
 
 def finish() -> int:
     failed = [c for c in checks if c["结果"] == "不通过"]
-    # 基线缺陷项（3.x）为“已复现的预期缺陷”，不计入增强版失败
+    # 修复前缺陷项（3.x）为“已复现的历史缺陷”，不计入当前失败
     critical = [c for c in failed if not c["编号"].startswith("3.")]
     result = {
         "生成时间": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -279,13 +356,13 @@ def finish() -> int:
         "校验项总数": len(checks),
         "通过": sum(1 for c in checks if c["结果"] == "通过"),
         "不通过": len(failed),
-        "其中基线缺陷项": len([c for c in failed if c["编号"].startswith("3.")]),
+        "其中修复前缺陷项": len([c for c in failed if c["编号"].startswith("3.")]),
         "校验明细": checks,
     }
     out = BASE_DIR / "校验结果.json"
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     print(f"\n合计 {len(checks)} 项：通过 {result['通过']}，不通过 {len(failed)}"
-          f"（其中基线缺陷 {result['其中基线缺陷项']}）")
+          f"（其中修复前历史缺陷 {result['其中修复前缺陷项']}）")
     print(f"结果已写入：{out}")
     return 0 if not critical else 1
 
