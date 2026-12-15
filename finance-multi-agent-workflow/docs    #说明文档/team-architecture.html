@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eva 团队 · 财务分析自动化 | 团队架构与工作流</title>
+<style>
+  :root {
+    --navy: #0B2545; --teal: #147D7A; --gold: #C8A24A;
+    --bg: #F4F6F9; --line: #E5EAF1; --muted: #5A6B80;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--navy);
+    font-family: 'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',-apple-system,sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 1680px; margin: 0 auto; padding: 40px 40px 52px; }
+
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 20px; }
+  .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 2.6px; color: var(--gold); margin: 0 0 8px; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: .4px; }
+  .sub { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 15px; min-width: 88px; }
+  .stat b { display: block; font-size: 18px; line-height: 1.2; }
+  .stat span { display: block; margin-top: 1px; font-size: 11px; color: var(--muted); }
+
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 12px; box-shadow: 0 10px 30px rgba(11,37,69,.07);
+  }
+  .card svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .card figcaption { padding: 12px 6px 2px; font-size: 11.5px; color: #93A1B1; }
+
+  .legend { margin-top: 22px; }
+  .legend dl { margin: 0 0 16px; display: flex; gap: 56px; flex-wrap: wrap; }
+  .legend .item { display: flex; align-items: flex-start; gap: 10px; }
+  .legend dt { display: flex; align-items: center; height: 20px; }
+  .legend dd { margin: 0; font-size: 13px; color: #34495E; line-height: 1.4; }
+  .legend dd em { display: block; font-style: normal; font-size: 11.5px; color: #8A97A6; margin-top: 3px; }
+  .note {
+    margin: 0; padding: 16px 20px; background: #fff; border: 1px solid var(--line);
+    border-left: 3px solid var(--gold); border-radius: 12px;
+    font-size: 12.5px; line-height: 1.95; color: var(--muted);
+  }
+  .note b { color: var(--navy); font-weight: 600; }
+  .foot { margin: 16px 0 0; font-size: 11.5px; color: #93A1B1; }
+  @media (max-width: 1080px) {
+    .head { flex-direction: column; align-items: flex-start; }
+    .stats { justify-content: flex-start; }
+    .legend dl { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="head">
+    <div>
+      <p class="eyebrow">EVA TEAM · FP&amp;A AUTOMATION</p>
+      <h1>Eva 团队 · 财务分析自动化</h1>
+      <p class="sub">团队架构与工作流 | 4 个能力角色 → 3 位 Agent</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4</b><span>能力角色</span></div>
+      <div class="stat"><b>3</b><span>执行 Agent</span></div>
+      <div class="stat"><b>8</b><span>标准步骤</span></div>
+      <div class="stat"><b>6</b><span>人工复核节点</span></div>
+    </div>
+  </header>
+
+  <figure class="card" style="margin:0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Eva 团队 · 财务分析自动化：团队架构与工作流" font-family="'Noto Sans SC','Source Han Sans SC','Microsoft YaHei','PingFang SC',sans-serif">
+
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F9FC"/>
+      <stop offset="100%" stop-color="#F1F4F8"/>
+    </linearGradient>
+    <filter id="panelShadow" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="4" stdDeviation="9" flood-color="#0B2545" flood-opacity="0.07"/>
+    </filter>
+    <filter id="cardShadow" x="-12%" y="-12%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#0B2545" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowNavy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#0B2545"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#9FB0C2"/>
+    </marker>
+  </defs>
+
+  <!-- 画布背景 -->
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#bgGrad)"/>
+
+  <!-- 顶部标题 -->
+  <rect x="52" y="54" width="4" height="54" rx="2" fill="#C8A24A"/>
+  <text x="76" y="81" font-size="34" font-weight="700" fill="#0B2545" letter-spacing="0.5">Eva 团队 · 财务分析自动化</text>
+  <text x="78" y="113" font-size="15" fill="#5A6B80">团队架构与工作流 | 4 个能力角色 → 3 位 Agent</text>
+
+  <rect x="1580" y="52" width="268" height="34" rx="17" fill="#FFFFFF" stroke="#E5EAF1"/>
+  <circle cx="1604" cy="69" r="3.5" fill="#147D7A"/>
+  <text x="1616" y="73.5" font-size="11.5" fill="#5A6B80">管理层汇报材料 · 内部使用</text>
+
+  <line x1="60" y1="126" x2="1860" y2="126" stroke="#E1E7EF" stroke-width="1"/>
+
+  <!-- ============ 左侧面板：团队架构 ============ -->
+  <g filter="url(#panelShadow)">
+    <rect x="60" y="140" width="830" height="828" rx="16" fill="#FFFFFF" stroke="#E5EAF1"/>
+  </g>
+
+  <text x="92" y="170" font-size="9.5" font-weight="600" letter-spacing="2.4" fill="#C8A24A">TEAM STRUCTURE</text>
+  <text x="92" y="197" font-size="21" font-weight="700" fill="#0B2545">团队架构</text>
+  <text x="858" y="196" font-size="11" fill="#8A97A6" text-anchor="end">决策 · 协调 · 执行 三层结构</text>
+
+  <!-- 张总 -->
+  <g filter="url(#cardShadow)">
+    <rect x="310" y="216" width="330" height="104" rx="16" fill="#0B2545"/>
+  </g>
+  <circle cx="356" cy="268" r="17" fill="#C8A24A" fill-opacity="0.14" stroke="#C8A24A" stroke-width="1.4"/>
+  <path d="M 349 268.5 L 353.5 273.5 L 363 262" fill="none" stroke="#C8A24A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="392" y="262" font-size="20" font-weight="700" fill="#FFFFFF">张总</text>
+  <rect x="452" y="246" width="68" height="22" rx="11" fill="#C8A24A"/>
+  <text x="486" y="261" font-size="10.5" font-weight="600" fill="#0B2545" text-anchor="middle">顶层决策</text>
+  <text x="392" y="286" font-size="11" fill="#A9BAD0">提出需求 · 验收结果 · 最终定稿</text>
+
+  <line x1="475" y1="320" x2="475" y2="345" stroke="#0B2545" stroke-width="2" marker-end="url(#arrowNavy)"/>
+
+  <!-- 团队助理 -->
+  <g filter="url(#cardShadow)">
+    <rect x="290" y="352" width="370" height="106" rx="16" fill="#FFFFFF" stroke="#147D7A" stroke-width="1.4"/>
+  </g>
+  <rect x="306" y="368" width="32" height="32" rx="9" fill="#E8F4F3"/>
+  <circle cx="314" cy="378" r="1.4" fill="#147D7A"/>
+  <line x1="319" y1="378" x2="331" y2="378" stroke="#147D7A" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="314" cy="384" r="1.4" fill="#147D7A"/>
+  <line x1="319" y1="384" x2="331" y2="384" stroke="#147D7A" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="314" cy="390" r="1.4" fill="#147D7A"/>
+  <line x1="319" y1="390" x2="331" y2="390" stroke="#147D7A" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="350" y="384" font-size="15.5" font-weight="700" fill="#0B2545">张总的贴心小棉袄</text>
+  <text x="350" y="404" font-size="11" font-weight="500" fill="#147D7A">团队助理 · 协调中枢</text>
+  <text x="310" y="428" font-size="10.5" fill="#42556B">需求澄清 · 任务拆解与分派 · 进度跟踪 · 汇报总结 · 风险提示</text>
+
+  <!-- 分派连接线 -->
+  <line x1="213" y1="494" x2="737" y2="494" stroke="#0B2545" stroke-width="2"/>
+  <line x1="213" y1="494" x2="213" y2="520" stroke="#0B2545" stroke-width="2" marker-end="url(#arrowNavy)"/>
+  <line x1="475" y1="458" x2="475" y2="520" stroke="#0B2545" stroke-width="2" marker-end="url(#arrowNavy)"/>
+  <line x1="737" y1="494" x2="737" y2="520" stroke="#0B2545" stroke-width="2" marker-end="url(#arrowNavy)"/>
+
+  <!-- Agent 01 财务分析师 -->
+  <g filter="url(#cardShadow)">
+    <rect x="92" y="526" width="242" height="280" rx="16" fill="#FFFFFF" stroke="#E3E8EF"/>
+  </g>
+  <rect x="108" y="544" width="32" height="32" rx="9" fill="#EAEFF6"/>
+  <rect x="117" y="563" width="4" height="6" rx="1" fill="#0B2545"/>
+  <rect x="123" y="559" width="4" height="10" rx="1" fill="#0B2545"/>
+  <rect x="129" y="555" width="4" height="14" rx="1" fill="#0B2545"/>
+  <text x="150" y="566" font-size="15" font-weight="700" fill="#0B2545">财务分析师</text>
+  <text x="318" y="562" font-size="9.5" letter-spacing="1" fill="#B0BCC9" text-anchor="end">01</text>
+  <line x1="108" y1="590" x2="318" y2="590" stroke="#EDF1F6" stroke-width="1"/>
+  <text x="108" y="610" font-size="9" letter-spacing="1.4" fill="#93A1B1">能力角色覆盖</text>
+  <rect x="108" y="620" width="146" height="22" rx="11" fill="#E8F4F3" stroke="#CFE6E5"/>
+  <text x="181" y="635" font-size="10.5" fill="#0F6663" text-anchor="middle">③ 财务报表与经营分析</text>
+  <rect x="108" y="648" width="124" height="22" rx="11" fill="#E8F4F3" stroke="#CFE6E5"/>
+  <text x="170" y="663" font-size="10.5" fill="#0F6663" text-anchor="middle">④ 报告与 PPT 内容</text>
+  <text x="108" y="694" font-size="9" letter-spacing="1.4" fill="#93A1B1">核心职责</text>
+  <circle cx="112" cy="712" r="1.9" fill="#147D7A"/>
+  <text x="122" y="716" font-size="11" fill="#3E4C5E">会计准则适用与口径界定</text>
+  <circle cx="112" cy="738" r="1.9" fill="#147D7A"/>
+  <text x="122" y="742" font-size="11" fill="#3E4C5E">差异归因与经营解读</text>
+  <circle cx="112" cy="764" r="1.9" fill="#147D7A"/>
+  <text x="122" y="768" font-size="11" fill="#3E4C5E">报告结构与汇报要点</text>
+
+  <!-- Agent 02 财务数据工程师 -->
+  <g filter="url(#cardShadow)">
+    <rect x="354" y="526" width="242" height="280" rx="16" fill="#FFFFFF" stroke="#E3E8EF"/>
+  </g>
+  <rect x="370" y="544" width="32" height="32" rx="9" fill="#E8F4F3"/>
+  <rect x="380" y="554" width="12" height="12" fill="none" stroke="#147D7A" stroke-width="1.5"/>
+  <line x1="380" y1="560" x2="392" y2="560" stroke="#147D7A" stroke-width="1.5"/>
+  <line x1="386" y1="554" x2="386" y2="566" stroke="#147D7A" stroke-width="1.5"/>
+  <text x="412" y="566" font-size="15" font-weight="700" fill="#0B2545">财务数据工程师</text>
+  <text x="580" y="562" font-size="9.5" letter-spacing="1" fill="#B0BCC9" text-anchor="end">02</text>
+  <line x1="370" y1="590" x2="580" y2="590" stroke="#EDF1F6" stroke-width="1"/>
+  <text x="370" y="610" font-size="9" letter-spacing="1.4" fill="#93A1B1">能力角色覆盖</text>
+  <rect x="370" y="620" width="114" height="22" rx="11" fill="#E8F4F3" stroke="#CFE6E5"/>
+  <text x="427" y="635" font-size="10.5" fill="#0F6663" text-anchor="middle">① 银行流水对账</text>
+  <rect x="370" y="648" width="166" height="22" rx="11" fill="#E8F4F3" stroke="#CFE6E5"/>
+  <text x="453" y="663" font-size="10.5" fill="#0F6663" text-anchor="middle">② Python / Excel 自动化</text>
+  <text x="370" y="694" font-size="9" letter-spacing="1.4" fill="#93A1B1">核心职责</text>
+  <circle cx="374" cy="712" r="1.9" fill="#147D7A"/>
+  <text x="384" y="716" font-size="11" fill="#3E4C5E">清洗规则与口径统一</text>
+  <circle cx="374" cy="738" r="1.9" fill="#147D7A"/>
+  <text x="384" y="742" font-size="11" fill="#3E4C5E">批量指标计算</text>
+  <circle cx="374" cy="764" r="1.9" fill="#147D7A"/>
+  <text x="384" y="768" font-size="11" fill="#3E4C5E">图表数据与对标底稿</text>
+
+  <!-- Agent 03 单据识别工程师 -->
+  <g filter="url(#cardShadow)">
+    <rect x="616" y="526" width="242" height="280" rx="16" fill="#FFFFFF" stroke="#E3E8EF"/>
+  </g>
+  <rect x="632" y="544" width="32" height="32" rx="9" fill="#FBF3E2"/>
+  <path d="M 643 553 L 650 553 L 654 557 L 654 567 L 643 567 Z" fill="none" stroke="#B08D3F" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="646" y1="561" x2="651" y2="561" stroke="#B08D3F" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="646" y1="564" x2="651" y2="564" stroke="#B08D3F" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="674" y="566" font-size="15" font-weight="700" fill="#0B2545">单据识别工程师</text>
+  <text x="842" y="562" font-size="9.5" letter-spacing="1" fill="#B0BCC9" text-anchor="end">03</text>
+  <line x1="632" y1="590" x2="842" y2="590" stroke="#EDF1F6" stroke-width="1"/>
+  <text x="632" y="610" font-size="9" letter-spacing="1.4" fill="#93A1B1">能力角色覆盖</text>
+  <rect x="632" y="620" width="106" height="22" rx="11" fill="#FBF3E2" stroke="#E8D9B4"/>
+  <text x="685" y="635" font-size="10.5" fill="#7A6220" text-anchor="middle">数据入口支撑</text>
+  <rect x="632" y="648" width="170" height="22" rx="11" fill="#FBF3E2" stroke="#E8D9B4"/>
+  <text x="717" y="663" font-size="10.5" fill="#7A6220" text-anchor="middle">为 ①③④ 提供结构化数据</text>
+  <text x="632" y="694" font-size="9" letter-spacing="1.4" fill="#93A1B1">核心职责</text>
+  <circle cx="636" cy="712" r="1.9" fill="#B08D3F"/>
+  <text x="646" y="716" font-size="11" fill="#3E4C5E">PDF 回单切分与转图</text>
+  <circle cx="636" cy="738" r="1.9" fill="#B08D3F"/>
+  <text x="646" y="742" font-size="11" fill="#3E4C5E">OCR 字段抽取</text>
+  <circle cx="636" cy="764" r="1.9" fill="#B08D3F"/>
+  <text x="646" y="768" font-size="11" fill="#3E4C5E">识别结果抽样校验</text>
+
+  <!-- 角色映射说明 -->
+  <rect x="92" y="826" width="766" height="104" rx="12" fill="#F1F6F6" stroke="#DCE7E6"/>
+  <text x="108" y="850" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#147D7A">能力角色映射 · 4 个角色由 3 位 Agent 覆盖</text>
+  <text x="110" y="870" font-size="11" fill="#3E4C5E">① 银行流水对账、② Python / Excel 自动化</text>
+  <text x="470" y="870" font-size="12" fill="#94A5B5" text-anchor="middle">→</text>
+  <text x="494" y="870" font-size="11" font-weight="600" fill="#0B2545">财务数据工程师</text>
+
+  <text x="110" y="892" font-size="11" fill="#3E4C5E">③ 财务报表与经营分析、④ 报告与 PPT 内容</text>
+  <text x="470" y="892" font-size="12" fill="#94A5B5" text-anchor="middle">→</text>
+  <text x="494" y="892" font-size="11" font-weight="600" fill="#0B2545">财务分析师</text>
+
+  <text x="110" y="914" font-size="11" fill="#3E4C5E">单据识别工程师（PDF 回单 / OCR）</text>
+  <text x="470" y="914" font-size="12" fill="#94A5B5" text-anchor="middle">→</text>
+  <text x="494" y="914" font-size="11" font-weight="600" fill="#0B2545">①③④ 的数据入口支撑</text>
+
+  <!-- ============ 右侧面板：标准工作流 ============ -->
+  <g filter="url(#panelShadow)">
+    <rect x="950" y="140" width="910" height="828" rx="16" fill="#FFFFFF" stroke="#E5EAF1"/>
+  </g>
+
+  <text x="982" y="170" font-size="9.5" font-weight="600" letter-spacing="2.4" fill="#C8A24A">STANDARD WORKFLOW</text>
+  <text x="982" y="197" font-size="21" font-weight="700" fill="#0B2545">标准工作流</text>
+  <text x="1828" y="196" font-size="11" fill="#8A97A6" text-anchor="end">共 8 步 · ◆ 为人工复核节点</text>
+
+  <!-- Step 1 -->
+  <rect x="982" y="216" width="520" height="70" rx="12" fill="#FFFFFF" stroke="#E3E8EF"/>
+  <circle cx="1016" cy="251" r="15" fill="#0B2545"/>
+  <text x="1016" y="255" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+  <text x="1044" y="245" font-size="13.5" font-weight="700" fill="#0B2545">需求与资料提交</text>
+  <text x="1044" y="265" font-size="10.5" fill="#6C7C90">报表 · 流水 · 回单 · 预算 · 行业基准</text>
+
+  <!-- Step 2 -->
+  <rect x="982" y="308" width="520" height="70" rx="12" fill="#FFFFFF" stroke="#E3E8EF"/>
+  <circle cx="1016" cy="343" r="15" fill="#0B2545"/>
+  <text x="1016" y="347" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+  <text x="1044" y="337" font-size="13.5" font-weight="700" fill="#0B2545">需求澄清与任务分派</text>
+  <text x="1044" y="357" font-size="10.5" fill="#6C7C90">口径确认 · 拆解子任务并分派至执行 Agent</text>
+
+  <!-- Step 3 -->
+  <rect x="982" y="400" width="520" height="70" rx="12" fill="#FFFFFF" stroke="#E3E8EF"/>
+  <circle cx="1016" cy="435" r="15" fill="#0B2545"/>
+  <text x="1016" y="439" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+  <text x="1044" y="429" font-size="13.5" font-weight="700" fill="#0B2545">单据识别与结构化（如需）</text>
+  <text x="1044" y="449" font-size="10.5" fill="#6C7C90">PDF 回单切分 → OCR → 字段结构化</text>
+
+  <!-- Step 4 -->
+  <rect x="982" y="492" width="520" height="70" rx="12" fill="#FFFFFF" stroke="#E3E8EF"/>
+  <circle cx="1016" cy="527" r="15" fill="#0B2545"/>
+  <text x="1016" y="531" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+  <text x="1044" y="521" font-size="13.5" font-weight="700" fill="#0B2545">数据清洗、对账与指标计算</text>
+  <text x="1044" y="541" font-size="10.5" fill="#6C7C90">清洗规则 · 双侧勾对 · 批量指标</text>
+
+  <!-- Step 5 -->
+  <rect x="982" y="584" width="520" height="70" rx="12" fill="#FFFFFF" stroke="#E3E8EF"/>
+  <circle cx="1016" cy="619" r="15" fill="#0B2545"/>
+  <text x="1016" y="623" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+  <text x="1044" y="613" font-size="13.5" font-weight="700" fill="#0B2545">财务报表与经营分析、差异归因</text>
+  <text x="1044" y="633" font-size="10.5" fill="#6C7C90">三表解读 · 差异归因 · 风险识别</text>
+
+  <!-- Step 6 -->
+  <rect x="982" y="676" width="520" height="70" rx="12" fill="#FFFFFF" stroke="#E3E8EF"/>
+  <circle cx="1016" cy="711" r="15" fill="#0B2545"/>
+  <text x="1016" y="715" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+  <text x="1044" y="705" font-size="13.5" font-weight="700" fill="#0B2545">报告生成确认</text>
+  <text x="1044" y="725" font-size="10.5" fill="#6C7C90">确认是否生成正式经营分析报告</text>
+
+  <!-- Step 7 -->
+  <rect x="982" y="768" width="520" height="70" rx="12" fill="#FFFFFF" stroke="#E3E8EF"/>
+  <circle cx="1016" cy="803" r="15" fill="#0B2545"/>
+  <text x="1016" y="807" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+  <text x="1044" y="797" font-size="13.5" font-weight="700" fill="#0B2545">PPT 内容文稿</text>
+  <text x="1044" y="817" font-size="10.5" fill="#6C7C90">报告定稿后输出汇报要点与图表建议</text>
+
+  <!-- Step 8 -->
+  <rect x="982" y="860" width="520" height="70" rx="12" fill="#FFFFFF" stroke="#E3E8EF"/>
+  <circle cx="1016" cy="895" r="15" fill="#0B2545"/>
+  <text x="1016" y="899" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+  <text x="1044" y="889" font-size="13.5" font-weight="700" fill="#0B2545">人工复核与归档</text>
+  <text x="1044" y="909" font-size="10.5" fill="#6C7C90">底稿、结论与版本统一归档</text>
+
+  <!-- 步骤间箭头 -->
+  <line x1="1242" y1="289" x2="1242" y2="304" stroke="#9FB0C2" stroke-width="1.6" marker-end="url(#arrowMuted)"/>
+  <line x1="1242" y1="381" x2="1242" y2="396" stroke="#9FB0C2" stroke-width="1.6" marker-end="url(#arrowMuted)"/>
+  <line x1="1242" y1="473" x2="1242" y2="488" stroke="#9FB0C2" stroke-width="1.6" marker-end="url(#arrowMuted)"/>
+  <line x1="1242" y1="565" x2="1242" y2="580" stroke="#9FB0C2" stroke-width="1.6" marker-end="url(#arrowMuted)"/>
+  <line x1="1242" y1="657" x2="1242" y2="672" stroke="#9FB0C2" stroke-width="1.6" marker-end="url(#arrowMuted)"/>
+  <line x1="1242" y1="749" x2="1242" y2="764" stroke="#9FB0C2" stroke-width="1.6" marker-end="url(#arrowMuted)"/>
+  <line x1="1242" y1="841" x2="1242" y2="856" stroke="#9FB0C2" stroke-width="1.6" marker-end="url(#arrowMuted)"/>
+
+  <!-- 人工复核节点 1 -->
+  <line x1="1502" y1="251" x2="1530" y2="251" stroke="#C8A24A" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M 1544 242 L 1553 251 L 1544 260 L 1535 251 Z" fill="#C8A24A"/>
+  <rect x="1566" y="231" width="262" height="40" rx="8" fill="#FDF8EC" stroke="#E3CE9C"/>
+  <text x="1580" y="256" font-size="10.5" fill="#6A5317">数据完整性与期间 / 单位口径</text>
+
+  <!-- 人工复核节点 3 -->
+  <line x1="1502" y1="435" x2="1530" y2="435" stroke="#C8A24A" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M 1544 426 L 1553 435 L 1544 444 L 1535 435 Z" fill="#C8A24A"/>
+  <rect x="1566" y="415" width="262" height="40" rx="8" fill="#FDF8EC" stroke="#E3CE9C"/>
+  <text x="1580" y="440" font-size="10.5" fill="#6A5317">OCR 识别准确性抽样</text>
+
+  <!-- 人工复核节点 4 -->
+  <line x1="1502" y1="527" x2="1530" y2="527" stroke="#C8A24A" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M 1544 518 L 1553 527 L 1544 536 L 1535 527 Z" fill="#C8A24A"/>
+  <rect x="1566" y="498" width="262" height="58" rx="8" fill="#FDF8EC" stroke="#E3CE9C"/>
+  <text x="1580" y="522" font-size="10.5" fill="#6A5317">对账差异定性</text>
+  <text x="1580" y="540" font-size="10.5" fill="#6A5317">（跨期 / 合并拆分 / 未达账项）</text>
+
+  <!-- 人工复核节点 5 -->
+  <line x1="1502" y1="619" x2="1530" y2="619" stroke="#C8A24A" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M 1544 610 L 1553 619 L 1544 628 L 1535 619 Z" fill="#C8A24A"/>
+  <rect x="1566" y="599" width="262" height="40" rx="8" fill="#FDF8EC" stroke="#E3CE9C"/>
+  <text x="1580" y="624" font-size="10.5" fill="#6A5317">会计政策与口径复核</text>
+
+  <!-- 人工复核节点 6 -->
+  <line x1="1502" y1="711" x2="1530" y2="711" stroke="#C8A24A" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M 1544 702 L 1553 711 L 1544 720 L 1535 711 Z" fill="#C8A24A"/>
+  <rect x="1566" y="691" width="262" height="40" rx="8" fill="#FDF8EC" stroke="#E3CE9C"/>
+  <text x="1580" y="716" font-size="10.5" fill="#6A5317">报告结论与风险提示</text>
+
+  <!-- 人工复核节点 7 -->
+  <line x1="1502" y1="803" x2="1530" y2="803" stroke="#C8A24A" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M 1544 794 L 1553 803 L 1544 812 L 1535 803 Z" fill="#C8A24A"/>
+  <rect x="1566" y="783" width="262" height="40" rx="8" fill="#FDF8EC" stroke="#E3CE9C"/>
+  <text x="1580" y="808" font-size="10.5" fill="#6A5317">PPT 对外口径与定稿</text>
+
+  <!-- 底部图例 -->
+  <rect x="734" y="1000" width="26" height="18" rx="5" fill="#FFFFFF" stroke="#B9C4D2"/>
+  <rect x="739" y="1004" width="3" height="10" rx="1.5" fill="#147D7A"/>
+  <text x="770" y="1014" font-size="11.5" fill="#5A6B80">Agent 执行单元</text>
+  <path d="M 918 1000 L 927 1009 L 918 1018 L 909 1009 Z" fill="#C8A24A"/>
+  <text x="938" y="1014" font-size="11.5" fill="#5A6B80">人工复核节点</text>
+  <line x1="1068" y1="1009" x2="1102" y2="1009" stroke="#0B2545" stroke-width="1.8" marker-end="url(#arrowNavy)"/>
+  <text x="1116" y="1014" font-size="11.5" fill="#5A6B80">任务与数据流</text>
+
+</svg>
+
+    <figcaption>图 1 · Eva 团队架构与标准工作流（1920 × 1080）</figcaption>
+  </figure>
+
+  <section class="legend">
+    <dl>
+      <div class="item">
+        <dt><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect x="0.75" y="0.75" width="24.5" height="16.5" rx="4.5" fill="#fff" stroke="#B9C4D2"/><rect x="4.5" y="4.5" width="3" height="9" rx="1.5" fill="#147D7A"/></svg></dt>
+        <dd>Agent 执行单元<em>财务分析师 / 财务数据工程师 / 单据识别工程师</em></dd>
+      </div>
+      <div class="item">
+        <dt><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 L19 10 L10 19 L1 10 Z" fill="#C8A24A"/></svg></dt>
+        <dd>人工复核节点<em>数据、识别、对账、口径、结论、对外口径 共 6 处</em></dd>
+      </div>
+      <div class="item">
+        <dt><svg width="52" height="14" viewBox="0 0 52 14" aria-hidden="true"><line x1="1" y1="7" x2="44" y2="7" stroke="#0B2545" stroke-width="1.8"/><path d="M44 1.4 L52 7 L44 12.6 Z" fill="#0B2545"/></svg></dt>
+        <dd>任务与数据流<em>需求下达、任务分派与 8 步流程推进方向</em></dd>
+      </div>
+    </dl>
+    <p class="note">
+      <b>读图说明：</b>顶部张总负责需求提出、结果验收与最终定稿；团队助理作为协调中枢，承担需求澄清、任务拆解与分派、进度跟踪、汇报总结与风险提示；三位 Agent 按能力角色分工执行。
+      用户设想的 4 个能力角色由 3 位 Agent 覆盖：「<b>银行流水对账</b>」「<b>Python / Excel 自动化</b>」由财务数据工程师承担；「<b>财务报表与经营分析</b>」「<b>报告与 PPT 内容</b>」由财务分析师承担；单据识别工程师作为数据入口，为 ①③④ 提供结构化单据数据。
+    </p>
+  </section>
+
+  <p class="foot">说明：本页为团队角色与流程示意，仅使用模拟与脱敏数据，不含真实客户账套与凭据。</p>
+
+</main>
+</body>
+</html>
